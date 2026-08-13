@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Future Self Is Watching 👀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html,
+        body {
+            height: 100%;
+        }
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            color: #FFF8ED;
+            font-family: 'Inter', sans-serif;
+            transition: background-color .7s cubic-bezier(.4, .2, .2, 1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: .001s !important;
+                transition-duration: .001s !important;
+            }
+        }
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: #FFF8ED;
+            border-radius: 50%;
+            opacity: .5;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: .12;
+            }
+            50% {
+                opacity: .8;
+            }
+        }
+
+        #glow {
+            position: fixed;
+            inset: -25%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .28;
+            transition: background .9s ease, filter .9s ease;
+            mix-blend-mode: screen;
+            filter: blur(90px);
+        }
+
+        #floatLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .flying-sticker {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            font-size: 70px;
+            z-index: 300;
+            pointer-events: none;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .4));
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            font-size: 12px;
+            color: #4CEBDE;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            transition: color .5s ease;
+        }
+        .eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #9B8CFF;
+            box-shadow: 0 0 10px #9B8CFF;
+            animation: pulse 1.6s ease-in-out infinite;
+            transition: background .5s ease;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.6);
+                opacity: .5;
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 0;
+            font-weight: 700;
+            line-height: 1.08;
+        }
+        .kicker {
+            font-size: clamp(27px, 4.6vw, 42px);
+        }
+        .big {
+            font-size: clamp(34px, 6.4vw, 60px);
+        }
+        p.lead {
+            font-size: 18px;
+            color: #9AA3C7;
+            line-height: 1.6;
+            margin: 14px 0 0;
+            max-width: 640px;
+        }
+
+        #startOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0A0E28;
+            text-align: center;
+            padding: 24px;
+            transition: opacity .6s ease, visibility .6s;
+        }
+        #startOverlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #startOverlay .card {
+            max-width: 520px;
+        }
+        #startOverlay .emoji-row {
+            font-size: 34px;
+            margin-bottom: 18px;
+            animation: floaty-bob 3s ease-in-out infinite alternate;
+        }
+        @keyframes floaty-bob {
+            from {
+                transform: translateY(0) rotate(-6deg);
+            }
+            to {
+                transform: translateY(-30px) rotate(6deg);
+            }
+        }
+        #beginBtn {
+            margin-top: 26px;
+            background: linear-gradient(90deg, #FF6B5B, #4CEBDE);
+            color: #0A0E28;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 14px;
+            font-family: 'Space Grotesk';
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 14px 40px rgba(76, 235, 222, .25);
+            transition: transform .15s ease;
+        }
+        #beginBtn:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        #muteBtn {
+            position: fixed;
+            bottom: 140px;
+            right: 20px;
+            z-index: 60;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 248, 237, 0.15);
+            background: rgba(10, 14, 40, 0.8);
+            backdrop-filter: blur(4px);
+            color: #FFF8ED;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background .3s ease, transform .2s ease, opacity .3s ease;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #muteBtn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        #timeline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 28px 0 20px;
+            z-index: 50;
+            background: linear-gradient(to bottom, rgba(10, 14, 40, 0.92), rgba(10, 14, 40, 0));
+            transition: background .7s ease;
+        }
+        #timeline .yr {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #9AA3C7;
+            letter-spacing: .05em;
+        }
+        #timeline .track {
+            flex: 1;
+            height: 3px;
+            background: rgba(255, 248, 237, 0.12);
+            border-radius: 3px;
+            position: relative;
+            margin-right: 44px;
+        }
+        #timeline .fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B5B, #4CEBDE);
+            border-radius: 3px;
+            width: 0%;
+            transition: width .5s cubic-bezier(.65, 0, .35, 1);
+        }
+        #timeline .dot {
+            position: absolute;
+            top: 50%;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #FFF8ED;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px #4CEBDE;
+            transition: left .5s cubic-bezier(.65, 0, .35, 1), box-shadow .5s ease;
+            left: 0%;
+        }
+
+        #deck {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            width: 100vw;
+            padding-top: 56px;
+            padding-bottom: 88px;
+            opacity: 0;
+            transition: opacity .5s ease;
+        }
+        #deck.started {
+            opacity: 1;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            top: 56px;
+            bottom: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 32px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(24px) scale(.985);
+            transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1), visibility .45s;
+            overflow-y: auto;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+        .slide-inner {
+            max-width: 860px;
+            width: 100%;
+            margin: auto;
+        }
+        .slide::-webkit-scrollbar {
+            width: 0;
+        }
+
+        .slide.active .rise {
+            animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
+        }
+        .slide.active .rise.d1 {
+            animation-delay: .05s;
+        }
+        .slide.active .rise.d2 {
+            animation-delay: .15s;
+        }
+        .slide.active .rise.d3 {
+            animation-delay: .25s;
+        }
+        .slide.active .rise.d4 {
+            animation-delay: .35s;
+        }
+        .slide.active .rise.d5 {
+            animation-delay: .45s;
+        }
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .transmission {
+            background: linear-gradient(180deg, rgba(255, 248, 237, 0.06), rgba(255, 248, 237, 0.02));
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            border-radius: 18px;
+            padding: 20px 22px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            transition: border-color .5s ease;
+        }
+        .transmission .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #4CEBDE;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            transition: color .5s ease;
+        }
+        .transmission p {
+            margin: 0;
+            font-size: 19px;
+            font-family: 'Space Grotesk';
+            font-weight: 500;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 760px) {
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            padding: 9px 16px;
+            border-radius: 999px;
+            color: #FFF8ED;
+            opacity: .9;
+            transition: border-color .5s ease;
+        }
+
+        .reveal-btn {
+            margin-top: 22px;
+            background: linear-gradient(90deg, #9B8CFF, #4CEBDE);
+            color: #0A0E28;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-family: 'Space Grotesk';
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: transform .15s ease, background .5s ease;
+        }
+        .reveal-btn:hover {
+            transform: translateY(-2px);
+        }
+        .reveal-target {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height .6s ease, opacity .5s ease, margin .5s ease;
+        }
+        .reveal-target.shown {
+            max-height: 900px;
+            opacity: 1;
+            margin-top: 16px;
+        }
+
+        .vote-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .vote-btn {
+            font-family: 'Space Grotesk';
+            font-weight: 600;
+            font-size: 15px;
+            background: rgba(255, 248, 237, 0.045);
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            color: #FFF8ED;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .vote-btn:hover {
+            border-color: #4CEBDE;
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+        }
+        .vote-btn.chosen {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #4CEBDE;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        @media (max-width: 700px) {
+            .score-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .score-card {
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            background: rgba(255, 248, 237, 0.045);
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .score-card:hover {
+            transform: translateY(-4px);
+            border-color: #4CEBDE;
+        }
+        .score-card .num {
+            font-family: 'Space Grotesk';
+            font-size: 24px;
+            font-weight: 700;
+            color: #4CEBDE;
+            transition: color .5s ease;
+        }
+        .score-card .say {
+            font-size: 12.5px;
+            color: #9AA3C7;
+            margin-top: 8px;
+            min-height: 32px;
+        }
+
+        .week-track {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .day-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .day-row .day {
+            width: 88px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #9AA3C7;
+            flex-shrink: 0;
+        }
+        .day-row .line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 248, 237, 0.12);
+        }
+        .day-row .txt {
+            font-family: 'Space Grotesk';
+            font-size: 15px;
+        }
+        .day-row.final .txt {
+            color: #9B8CFF;
+            font-weight: 700;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        @media (max-width: 760px) {
+            .skill-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .skill-card {
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            border-radius: 14px;
+            padding: 16px 15px;
+            background: rgba(255, 248, 237, 0.045);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(14px) scale(.9);
+            transition: .5s cubic-bezier(.2, .8, .2, 1);
+        }
+        .skill-card.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .skill-card .n {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #4CEBDE;
+            transition: color .5s ease;
+        }
+        .skill-card .t {
+            font-family: 'Space Grotesk';
+            font-weight: 700;
+            font-size: 17px;
+            margin-top: 6px;
+        }
+        .skill-card .d {
+            font-size: 12.5px;
+            color: #9AA3C7;
+            margin-top: 6px;
+        }
+
+        .candidate {
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            border-radius: 16px;
+            padding: 18px;
+            background: rgba(255, 248, 237, 0.045);
+        }
+        .candidate h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+        .candidate ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #9AA3C7;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .flag-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            font-size: 28px;
+        }
+        .flag-row span {
+            background: rgba(255, 248, 237, 0.045);
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            border-radius: 12px;
+            padding: 9px 13px;
+        }
+
+        .pop-bars {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .pop-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 20px;
+        }
+        .pop-row .yr2 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #9AA3C7;
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .lock-key {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+        .lock-key .box {
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            border-radius: 14px;
+            padding: 16px 20px;
+            background: rgba(255, 248, 237, 0.045);
+            font-family: 'Space Grotesk';
+            font-weight: 600;
+            font-size: 15px;
+            text-align: center;
+        }
+        .lock-key .arrow {
+            font-size: 22px;
+            color: #4CEBDE;
+        }
+
+        .puzzle-box {
+            margin-top: 18px;
+            border: 1px dashed rgba(255, 248, 237, 0.12);
+            border-radius: 16px;
+            padding: 22px;
+            background: rgba(255, 248, 237, 0.045);
+        }
+        .answer-flash {
+            display: inline-block;
+            margin-top: 14px;
+            font-family: 'Space Grotesk';
+            font-weight: 700;
+            color: #0A0E28;
+            background: #4CEBDE;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: background .5s ease;
+        }
+
+        .choice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 18px;
+        }
+        .choice-item {
+            border: 1px solid rgba(255, 248, 237, 0.12);
+            border-radius: 12px;
+            padding: 13px 16px;
+            background: rgba(255, 248, 237, 0.045);
+            font-family: 'Space Grotesk';
+            font-size: 15px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .choice-item:hover {
+            border-color: #4CEBDE;
+        }
+        .choice-item.hit {
+            border-color: #9B8CFF;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .choice-item .k {
+            font-family: 'JetBrains Mono', monospace;
+            color: #4CEBDE;
+            font-size: 13px;
+            width: 20px;
+            flex-shrink: 0;
+            transition: color .5s ease;
+        }
+        .choice-item.correct {
+            border-color: #6EE7A8;
+            background: rgba(110, 231, 168, 0.15);
+        }
+        .choice-item.wrong {
+            border-color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.15);
+        }
+        .choice-item.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .quiz-progress {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #4CEBDE;
+            letter-spacing: .06em;
+            font-weight: 700;
+        }
+        .quiz-score {
+            font-family: 'Space Grotesk';
+            font-size: 56px;
+            font-weight: 700;
+            color: #4CEBDE;
+            margin-bottom: 8px;
+        }
+
+        .final-msg {
+            font-family: 'Space Grotesk';
+            font-size: clamp(24px, 4.4vw, 38px);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .signoff {
+            margin-top: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #4CEBDE;
+        }
+
+        #nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 88px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: linear-gradient(to top, rgba(10, 14, 40, 0.95), rgba(10, 14, 40, 0));
+            transition: background .7s ease;
+        }
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B5B, #4CEBDE);
+            color: #0A0E28;
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+            box-shadow: 0 4px 15px rgba(76, 235, 222, 0.4);
+            font-weight: 700;
+        }
+        .nav-btn:hover:not(:disabled) {
+            transform: scale(1.12) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(76, 235, 222, 0.7);
+        }
+        .nav-btn:disabled {
+            opacity: 0.3;
+            filter: grayscale(1);
+            cursor: default;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        #dots {
+            display: flex;
+            gap: 6px;
+            max-width: 38vw;
+            overflow-x: auto;
+            padding: 0 8px;
+        }
+        .dotnav {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 248, 237, 0.15);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .3s ease, transform .2s ease, box-shadow .3s ease;
+        }
+        .dotnav.on {
+            background: #4CEBDE;
+            box-shadow: 0 0 12px #4CEBDE;
+            transform: scale(1.2);
+        }
+        .dotnav:hover {
+            background: #FFF8ED;
+        }
+
+        #hint {
+            position: fixed;
+            bottom: 96px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #9AA3C7;
+            opacity: .6;
+            z-index: 40;
+            letter-spacing: .05em;
+        }
+
+        ::selection {
+            background: #4CEBDE;
+            color: #0A0E28;
+        }
+
+        .text-sticker {
+            position: absolute;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            white-space: nowrap;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.25;
+            transition: opacity 0.3s;
+            letter-spacing: 0.04em;
+            will-change: left, top;
+        }
+        .text-sticker.highlight {
+            font-size: 32px;
+            opacity: 0.4;
+            color: #FFD166;
+            text-shadow: 0 0 30px rgba(255, 209, 102, 0.3);
+            font-weight: 800;
+        }
+        .floaty {
+            position: absolute;
+            will-change: left, top;
+            filter: saturate(1.1);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Visuals for slides */
+        .timeline-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .timeline-visual .point {
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,248,237,0.1);
+        }
+        .timeline-visual .point .age {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4CEBDE;
+        }
+        .timeline-visual .point .label {
+            font-size: 14px;
+            color: #9AA3C7;
+            margin-top: 4px;
+        }
+        .timeline-visual .arrow {
+            font-size: 30px;
+            color: #FFD166;
+        }
+
+        .split-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .split-visual .side {
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,248,237,0.08);
+        }
+        .split-visual .side .icon {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .split-visual .side h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+        .split-visual .side p {
+            font-size: 15px;
+            color: #9AA3C7;
+            margin: 0;
+        }
+
+        .map-visual {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,248,237,0.08);
+        }
+        .map-visual .country {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 14px;
+        }
+        .map-visual .country .flag {
+            font-size: 40px;
+        }
+        .map-visual .line {
+            font-size: 28px;
+            color: #4CEBDE;
+            opacity: 0.6;
+        }
+
+        .lock-key-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .lock-key-visual .item {
+            font-size: 60px;
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            border: 1px solid rgba(255,248,237,0.08);
+        }
+        .lock-key-visual .item .label {
+            font-size: 16px;
+            color: #9AA3C7;
+            margin-top: 6px;
+        }
+        .lock-key-visual .arrow {
+            font-size: 40px;
+            color: #FFD166;
+        }
+
+        /* Quiz feedback popup */
+        .feedback-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 80px;
+            z-index: 999;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(.34, 1.56, .64, 1), opacity 0.3s ease;
+            opacity: 0;
+            text-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+        .feedback-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        .feedback-popup .label {
+            font-size: 18px;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #FFF8ED;
+            text-align: center;
+            margin-top: 8px;
+        }
+        .feedback-popup.correct .label {
+            color: #6EE7A8;
+        }
+        .feedback-popup.wrong .label {
+            color: #FF6B6B;
+        }
+
+        .quiz-result-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 16px;
+            border: 1px solid rgba(255,248,237,0.08);
+            text-align: center;
+        }
+        .quiz-result-box .score-num {
+            font-size: 48px;
+            font-weight: 700;
+            color: #4CEBDE;
+        }
+        .quiz-result-box .score-label {
+            font-size: 16px;
+            color: #9AA3C7;
+        }
+        .quiz-result-box .msg {
+            font-size: 18px;
+            color: #FFF8ED;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars"></div>
+    <div id="glow"></div>
+    <div id="floatLayer"></div>
+
+    <!-- FEEDBACK POPUP -->
+    <div id="feedbackPopup" class="feedback-popup">
+        <div id="feedbackEmoji" style="text-align:center;">🎉</div>
+        <div id="feedbackLabel" class="label">Correct!</div>
+    </div>
+
+    <div id="startOverlay">
+        <div class="card">
+            <div class="emoji-row">📡🚀✨</div>
+            <div class="eyebrow" style="justify-content:center;">HOMEROOM · FRIDAY 14 AUGUST 2026</div>
+            <h1 class="big">Your Future Self<br />Is Watching 👀</h1>
+            <button id="beginBtn" onclick="beginShow()">✨ Tap to Begin</button>
+        </div>
+    </div>
+
+    <button id="muteBtn" onclick="toggleMute()">🔊</button>
+
+    <div id="timeline">
+        <span class="yr">2026</span>
+        <div class="track"><div class="fill" id="fill"></div><div class="dot" id="tldot"></div></div>
+        <span class="yr">2040</span>
+    </div>
+
+    <div id="deck">
+
+        <!-- COVER -->
+        <section class="slide" data-theme="nebula" data-icon="🌌" data-emojis="✨,🌠,🛰️,👀,🌌,🚀,📡,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner" style="text-align:center;">
+                <div class="eyebrow rise d1" style="justify-content:center;">INCOMING TRANSMISSION · SOURCE: YOU, 2040</div>
+                <h1 class="big rise d2">Your Future Self<br />Is Watching <span style="display:inline-block">👀</span></h1>
+                <p class="lead rise d3" style="margin-left:auto;margin-right:auto;">What are you doing right now that your 29-year-old self will thank you for?</p>
+                <button class="reveal-btn rise d4" onclick="goTo(1)">Open the message →</button>
+            </div>
+        </section>
+
+        <!-- SLIDE 1: Welcome to 2040! -->
+        <section class="slide" data-theme="sunrise" data-icon="🚀" data-emojis="🚀,📅,🕒,🔮,🌟,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 1 · WELCOME TO 2040!</div>
+                <h2 class="kicker rise d2">In 2040, you will be 29 years old — the peak of your career.</h2>
+                <div class="timeline-visual rise d3">
+                    <div class="point"><div class="age">15</div><div class="label">Today (2026)</div></div>
+                    <div class="arrow">➡️</div>
+                    <div class="point"><div class="age">29</div><div class="label">2040</div></div>
+                </div>
+                <p class="lead rise d4">The future looks bright for you! Because the birth rate is dropping, Thailand will have fewer workers in 2040. This means companies will desperately need you. You will have more job choices and better pay — if you are ready.</p>
+                <div class="transmission rise d5" style="margin-top:20px;">
+                    <span class="tag">💡 KEY INSIGHT</span>
+                    <p style="font-size:16px; font-weight:400;">Fewer babies today = fewer workers in 2040. Companies will compete for YOU.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Robots vs Humans -->
+        <section class="slide" data-theme="chrome" data-icon="🤖" data-emojis="🤖,🤝,🎨,❤️,⚙️,🧑‍💻,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 2 · ROBOTS VS HUMANS 🤖🤝</div>
+                <h2 class="kicker rise d2">Robots take simple jobs. Humans keep the jobs that need feelings, creativity, and teamwork.</h2>
+                <div class="split-visual rise d3">
+                    <div class="side">
+                        <span class="icon">🤖</span>
+                        <h3>Robots</h3>
+                        <p>Simple, repetitive tasks: factory work, basic data entry, basic customer service.</p>
+                    </div>
+                    <div class="side" style="border-color:#4CEBDE;">
+                        <span class="icon">🧑</span>
+                        <h3>Humans</h3>
+                        <p>Teamwork, Creativity, Care — anything that needs feelings and human connection.</p>
+                    </div>
+                </div>
+                <p class="lead rise d4">Computers and robots will do simple, repetitive work. But robots cannot do everything. Humans excel at three things: Teamwork, Creativity, and Care.</p>
+                <div class="pill-row rise d5">
+                    <span class="pill">🤝 Teamwork</span>
+                    <span class="pill">🎨 Creativity</span>
+                    <span class="pill">❤️ Care</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIDDLE 1 -->
+        <section class="slide" data-theme="mystery" data-icon="🗺️" data-emojis="🗺️,❓,🤔,💡,🧩,😏,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">🧠 BRAIN BREAK · 1 of 4</div>
+                <h2 class="kicker rise d2">I have cities, but no houses. I have mountains, but no trees. I have water, but no fish.</h2>
+                <div class="puzzle-box rise d3">
+                    <p class="lead" style="margin:0;">What am I?</p>
+                    <div>
+                        <button class="reveal-btn" onclick="showTarget('rid1')">🤔 Reveal answer</button>
+                        <div class="reveal-target" id="rid1">
+                            <span class="answer-flash">A map. 🗺️</span>
+                            <p class="lead" style="margin-top:14px;">Sometimes we overcomplicate things. The answer is right in front of us!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Changing Job Market -->
+        <section class="slide" data-theme="growth" data-icon="📈" data-emojis="📈,💻,🏥,🌱,⚡,💰,🏢,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 3 · THE CHANGING JOB MARKET</div>
+                <h2 class="kicker rise d2">Where will the jobs be in 2040?</h2>
+                <div class="grid2 rise d3" style="margin-top:20px;">
+                    <div class="transmission" style="border-color:#4CEBDE;">
+                        <span class="tag">💻 Technology</span>
+                        <p style="font-size:16px; font-weight:400;">Building and managing the systems that run every business. High demand for digital skills.</p>
+                    </div>
+                    <div class="transmission" style="border-color:#FFD166;">
+                        <span class="tag">🏥 Healthcare & Caretaking</span>
+                        <p style="font-size:16px; font-weight:400;">Thailand's population is aging — more people need care, support, and medical help.</p>
+                    </div>
+                </div>
+                <p class="lead rise d4">Look for careers where you <strong style="color:#FFF8ED;">solve problems</strong> and <strong style="color:#FFF8ED;">work closely with people</strong>.</p>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Working with the World -->
+        <section class="slide" data-theme="sky" data-icon="🌏" data-emojis="🌏,✈️,🗺️,🤝,🌐,🧳,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 4 · WORKING WITH THE WORLD 🌍</div>
+                <h2 class="kicker rise d2">Your office will be international.</h2>
+                <p class="lead rise d3">Because Thailand has fewer workers, businesses must hire people from other countries. In 2040, your teammate might be from Vietnam, and your boss might be from Japan. You will work with the world right from Bangkok.</p>
+                <div class="map-visual rise d4">
+                    <div class="country"><span class="flag">🇹🇭</span><span>Bangkok</span></div>
+                    <span class="line">➡️</span>
+                    <div class="country"><span class="flag">🇻🇳</span><span>Vietnam</span></div>
+                    <span class="line">➡️</span>
+                    <div class="country"><span class="flag">🇯🇵</span><span>Japan</span></div>
+                    <span class="line">➡️</span>
+                    <div class="country"><span class="flag">🇸🇬</span><span>Singapore</span></div>
+                    <span class="line">➡️</span>
+                    <div class="country"><span class="flag">🇵🇭</span><span>Philippines</span></div>
+                </div>
+                <p class="lead rise d5" style="margin-top:10px;">Bangkok becomes a global workspace — you'll connect with people from all over.</p>
+            </div>
+        </section>
+
+        <!-- RIDDLE 2 -->
+        <section class="slide" data-theme="mystery2" data-icon="🥚" data-emojis="🥚,❓,🤯,💡,🧩,😆,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">🧠 BRAIN BREAK · 2 of 4</div>
+                <h2 class="kicker rise d2">What has to be broken before you can use it?</h2>
+                <div class="puzzle-box rise d3">
+                    <p class="lead" style="margin:0;">Think carefully...</p>
+                    <div>
+                        <button class="reveal-btn" onclick="showTarget('rid2')">🥚 Reveal answer</button>
+                        <div class="reveal-target" id="rid2">
+                            <span class="answer-flash">An egg! 🥚</span>
+                            <p class="lead" style="margin-top:14px;">You have to break the shell to get to the inside. A classic brain teaser!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: English is Your Key -->
+        <section class="slide" data-theme="treasure" data-icon="🔑" data-emojis="🔑,🔒,🗝️,🌟,📘,💬,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 5 · ENGLISH IS YOUR KEY 🔑</div>
+                <h2 class="kicker rise d2">How do you talk to teammates from other countries?</h2>
+                <p class="lead rise d3">English is the default shared language of global teams and modern technology. It's the only language everyone on an international team usually shares.</p>
+                <div class="lock-key-visual rise d4">
+                    <div class="item">
+                        🔒
+                        <div class="label">Great International Career</div>
+                    </div>
+                    <div class="arrow">➡️</div>
+                    <div class="item" style="border-color:#FFD166;">
+                        🔑
+                        <div class="label">English Fluency</div>
+                    </div>
+                </div>
+                <p class="lead rise d5">English is not just a school subject for a test. It is the key that opens the door to global jobs and higher salaries.</p>
+            </div>
+        </section>
+
+        <!-- ACTIVITY: Who Gets Hired? -->
+        <section class="slide" data-theme="boardroom" data-icon="💼" data-emojis="💼,🧑‍💼,📈,🤝,✅,📋,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">ACTIVITY · WHO GETS HIRED? 💼</div>
+                <h2 class="kicker rise d2">You are the boss of a global company.</h2>
+                <p class="lead rise d3">Two candidates apply for a job. Who do you hire and pay more?</p>
+                <div class="grid2 rise d4" style="margin-top:16px;">
+                    <div class="candidate" style="border-color:#FF6B6B;">
+                        <h3>Candidate A</h3>
+                        <ul>
+                            <li>Grade A in Math</li>
+                            <li>Speaks only Thai</li>
+                            <li>Cannot communicate with international clients or regional teammates</li>
+                        </ul>
+                    </div>
+                    <div class="candidate" style="border-color:#6EE7A8;">
+                        <h3>Candidate B</h3>
+                        <ul>
+                            <li>Grade B in Math</li>
+                            <li>Speaks Thai and confident English</li>
+                            <li>Can collaborate with anyone in the region</li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="reveal-btn rise d5" onclick="showTarget('hire')">👀 See the takeaway</button>
+                <div class="reveal-target" id="hire">
+                    <div class="transmission" style="border-color:#4CEBDE; margin-top:16px;">
+                        <span class="tag">💡 THE LESSON</span>
+                        <p>Communication skills unlock professional opportunities. English is not just a subject — it's your career superpower. Companies value the ability to work with international teams as much as technical ability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIDDLE 3 -->
+        <section class="slide" data-theme="mystery3" data-icon="🕯️" data-emojis="🕯️,❓,🤔,💡,🧩,😅,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">🧠 BRAIN BREAK · 3 of 4</div>
+                <h2 class="kicker rise d2">I'm tall when I'm young, and I'm short when I'm old. What am I?</h2>
+                <div class="puzzle-box rise d3">
+                    <p class="lead" style="margin:0;">What could it be?</p>
+                    <div>
+                        <button class="reveal-btn" onclick="showTarget('rid3')">🕯️ Reveal answer</button>
+                        <div class="reveal-target" id="rid3">
+                            <span class="answer-flash">A candle! 🕯️</span>
+                            <p class="lead" style="margin-top:14px;">As it burns down, it gets shorter. Don't let your motivation burn out too fast!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SLIDE: Future Skills -->
+        <section class="slide" data-theme="toolkit" data-icon="🧰" data-emojis="🧰,🛠️,💬,🌐,🧠,📚,🏫,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 6 · FUTURE SKILLS 🚀</div>
+                <h2 class="kicker rise d2">What skills will matter most in 2040?</h2>
+                <p class="lead rise d3">Your grades are important, but these 5 skills will make your grades <em>useful</em>.</p>
+                <div class="skill-grid rise d4">
+                    <div class="skill-card"><div class="n">01</div><div class="t">Communication</div></div>
+                    <div class="skill-card"><div class="n">02</div><div class="t">English</div></div>
+                    <div class="skill-card"><div class="n">03</div><div class="t">Problem Solving</div></div>
+                    <div class="skill-card"><div class="n">04</div><div class="t">Technology</div></div>
+                    <div class="skill-card"><div class="n">05</div><div class="t">Self Discipline</div></div>
+                </div>
+                <p class="lead rise d5" style="margin-top:16px;">Start building these now — your future self will thank you!</p>
+            </div>
+        </section>
+
+        <!-- RIDDLE 4 -->
+        <section class="slide" data-theme="mystery4" data-icon="📅" data-emojis="📅,❓,🤯,💡,🧩,😂,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">🧠 BRAIN BREAK · 4 of 4</div>
+                <h2 class="kicker rise d2">What month of the year has 28 days?</h2>
+                <div class="puzzle-box rise d3">
+                    <p class="lead" style="margin:0;">Is it February?</p>
+                    <div>
+                        <button class="reveal-btn" onclick="showTarget('rid4')">📅 Reveal answer</button>
+                        <div class="reveal-target" id="rid4">
+                            <span class="answer-flash">All of them! 😂</span>
+                            <p class="lead" style="margin-top:14px;">Every month has at least 28 days. The tricky answer is usually the simplest one!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SLIDE: The 1% Rule -->
+        <section class="slide" data-theme="sprout" data-icon="🌱" data-emojis="🌱,📈,✨,🍀,🌿,🧘,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 7 · THE 1% RULE 📈</div>
+                <h2 class="kicker rise d2">You don't need to become a new person tomorrow.</h2>
+                <p class="lead rise d3">Just improve one small thing every day.</p>
+                <div class="pill-row rise d4">
+                    <span class="pill">Study 20 min earlier</span>
+                    <span class="pill">Review your notes</span>
+                    <span class="pill">Ask one question</span>
+                    <span class="pill">Learn 5 English words</span>
+                    <span class="pill">Practice speaking</span>
+                    <span class="pill">Submit work on time</span>
+                    <span class="pill">Help your group</span>
+                </div>
+                <p class="lead rise d5" style="margin-top:16px; color:#FFF8ED; font-weight:600;">Small improvements become big differences over several years. 1% better every day = 37x better in a year!</p>
+            </div>
+        </section>
+
+        <!-- NEW SLIDE: Career Paths in 2040 -->
+        <section class="slide" data-theme="spotlight" data-icon="🎯" data-emojis="🎯,💼,✨,🌟,👔,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">SLIDE 8 · CAREER PATHS IN 2040 🎯</div>
+                <h2 class="kicker rise d2">What kind of jobs will be available?</h2>
+                <p class="lead rise d3">Here are some examples of careers that will be in high demand:</p>
+                <div class="grid2 rise d4" style="margin-top:16px;">
+                    <div class="transmission" style="border-color:#4CEBDE;">
+                        <span class="tag">💻 Tech</span>
+                        <p style="font-size:15px; font-weight:400;">AI Engineer, Data Analyst, Cybersecurity Expert, Software Developer</p>
+                    </div>
+                    <div class="transmission" style="border-color:#FFD166;">
+                        <span class="tag">🏥 Healthcare</span>
+                        <p style="font-size:15px; font-weight:400;">Nurse, Elderly Care Specialist, Medical Technician, Therapist</p>
+                    </div>
+                    <div class="transmission" style="border-color:#FF6EC7;">
+                        <span class="tag">🌐 Global Business</span>
+                        <p style="font-size:15px; font-weight:400;">International Sales, Project Manager, Translator, Customer Success</p>
+                    </div>
+                    <div class="transmission" style="border-color:#9B8CFF;">
+                        <span class="tag">🎨 Creative</span>
+                        <p style="font-size:15px; font-weight:400;">UX Designer, Content Creator, Digital Marketer, Video Producer</p>
+                    </div>
+                </div>
+                <p class="lead rise d5" style="margin-top:12px;">The common thread? All of these jobs need communication, problem-solving, and often English.</p>
+            </div>
+        </section>
+
+        <!-- ARE YOU READY FOR REVIEW? -->
+        <section class="slide" data-theme="gameshow" data-icon="❓" data-emojis="❓,🧠,💪,🔥,✨,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner" style="text-align:center;">
+                <div class="eyebrow rise d1" style="justify-content:center;">📝 REVIEW TIME</div>
+                <h2 class="kicker rise d2">Are you ready for the review questions?</h2>
+                <p class="lead rise d3" style="margin-left:auto;margin-right:auto;">Let's check how much you actually understood from today's homeroom.</p>
+                <div style="display:flex; gap:16px; justify-content:center; margin-top:20px; flex-wrap:wrap;">
+                    <span style="font-size:40px;">🧠</span>
+                    <span style="font-size:40px;">💪</span>
+                    <span style="font-size:40px;">🔥</span>
+                </div>
+                <p class="lead rise d4" style="margin-top:16px; color:#FFD166;">6 questions — some easy, some tricky. Think carefully!</p>
+                <!-- FIXED: goTo(15) -> quiz slide index -->
+                <button class="reveal-btn rise d5" onclick="goTo(15)" style="font-size:18px; padding:16px 36px;">Let's Go! 💪</button>
+            </div>
+        </section>
+
+        <!-- QUIZ SLIDE (index 15) -->
+        <section class="slide" data-theme="gameshow" data-icon="❓" data-emojis="🎯,❓,🏆,✨,🧠,🏫,📚,✏️,🍎,📝,🎒" data-quiz="true">
+            <div class="slide-inner">
+                <div class="eyebrow rise d1">📝 REVIEW QUIZ</div>
+                <h2 class="kicker rise d2">Test Your Knowledge</h2>
+                <div id="quizContainer" class="rise d3" style="margin-top:8px;"></div>
+            </div>
+        </section>
+
+        <!-- ENDING (index 16) -->
+        <section class="slide" data-theme="dawn" data-icon="🌟" data-emojis="🌟,✨,🌅,💛,🚀,🙌,🏫,📚,✏️,🍎,📝,🎒">
+            <div class="slide-inner" style="text-align:center;">
+                <div class="eyebrow rise d1" style="justify-content:center;">TRANSMISSION ENDING</div>
+                <p class="final-msg rise d2">You don't need to know exactly who you'll become.</p>
+                <p class="final-msg rise d3" style="color:#4CEBDE;">But you can start becoming someone your future self will be proud of.</p>
+                <div class="signoff rise d4">— now go make your future self's life a little easier. 😂</div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="hint">use ← → or swipe to navigate</div>
+
+    <div id="nav">
+        <button class="nav-btn" id="prevBtn" onclick="prev()">←</button>
+        <div id="dots"></div>
+        <button class="nav-btn" id="nextBtn" onclick="next()">→</button>
+    </div>
+
+    <script>
+        /* ============================================================
+           THEMES
+           ============================================================ */
+        const THEMES = {
+            nebula: { bg: '#1a0a2e', glow: 'radial-gradient(circle at 30% 30%, #9B8CFF, transparent 60%), radial-gradient(circle at 70% 80%, #4CEBDE, transparent 50%)',
+                sound: 'chime' },
+            sunrise: { bg: '#3d1a00', glow: 'radial-gradient(circle at 20% 40%, #FF6B5B, transparent 55%), radial-gradient(circle at 80% 60%, #FFD166, transparent 50%)',
+                sound: 'glide' },
+            chrome: { bg: '#0a1a3d', glow: 'radial-gradient(circle at 40% 40%, #8FB8FF, transparent 55%), radial-gradient(circle at 60% 60%, #4CEBDE, transparent 50%)',
+                sound: 'whoosh' },
+            growth: { bg: '#0a2a1a', glow: 'radial-gradient(circle at 30% 70%, #4CEBA0, transparent 55%), radial-gradient(circle at 70% 30%, #FFD166, transparent 50%)',
+                sound: 'strike' },
+            sky: { bg: '#0a0a3d', glow: 'radial-gradient(circle at 20% 50%, #6EC6FF, transparent 55%), radial-gradient(circle at 80% 50%, #B8E3FF, transparent 50%)',
+                sound: 'ambient' },
+            treasure: { bg: '#2a1a00', glow: 'radial-gradient(circle at 40% 30%, #FFC94C, transparent 55%), radial-gradient(circle at 60% 70%, #FF8B3D, transparent 50%)',
+                sound: 'chime_high' },
+            boardroom: { bg: '#1a0a2a', glow: 'radial-gradient(circle at 30% 50%, #C08CFF, transparent 55%), radial-gradient(circle at 70% 50%, #4CEBDE, transparent 50%)',
+                sound: 'glide_low' },
+            mystery: { bg: '#0a0a2a', glow: 'radial-gradient(circle at 50% 30%, #B39CFF, transparent 55%), radial-gradient(circle at 50% 70%, #6EC6FF, transparent 50%)',
+                sound: 'twinkle_low' },
+            mystery2: { bg: '#0a2a2a', glow: 'radial-gradient(circle at 30% 40%, #4CD9C9, transparent 55%), radial-gradient(circle at 70% 60%, #9B8CFF, transparent 50%)',
+                sound: 'buzz_low' },
+            mystery3: { bg: '#2a0a2a', glow: 'radial-gradient(circle at 40% 30%, #E29CFF, transparent 55%), radial-gradient(circle at 60% 70%, #FF8FCB, transparent 50%)',
+                sound: 'pop_high' },
+            mystery4: { bg: '#0a1a2a', glow: 'radial-gradient(circle at 30% 30%, #8FA6FF, transparent 55%), radial-gradient(circle at 70% 70%, #4CEBDE, transparent 50%)',
+                sound: 'swell_low' },
+            toolkit: { bg: '#0a2a0a', glow: 'radial-gradient(circle at 40% 40%, #4CEBDE, transparent 55%), radial-gradient(circle at 60% 60%, #7CFF9E, transparent 50%)',
+                sound: 'strike_high' },
+            sprout: { bg: '#0a2a0a', glow: 'radial-gradient(circle at 30% 60%, #8CFFA0, transparent 55%), radial-gradient(circle at 70% 40%, #4CEBDE, transparent 50%)',
+                sound: 'ambient_high' },
+            spotlight: { bg: '#2a1a0a', glow: 'radial-gradient(circle at 30% 30%, #FFB84C, transparent 55%), radial-gradient(circle at 70% 70%, #FF6B5B, transparent 50%)',
+                sound: 'whoosh_high' },
+            gameshow: { bg: '#1a0a3d', glow: 'radial-gradient(circle at 40% 30%, #FFD166, transparent 55%), radial-gradient(circle at 60% 70%, #FF6EC7, transparent 50%)',
+                sound: 'fanfare' },
+            dawn: { bg: '#3d1a0a', glow: 'radial-gradient(circle at 30% 30%, #FFE3B0, transparent 55%), radial-gradient(circle at 70% 70%, #FFD166, transparent 50%)',
+                sound: 'chime_slow' }
+        };
+
+        /* ============================================================
+           SOUND ENGINE
+           ============================================================ */
+        let audioCtx = null,
+            muted = false;
+
+        function ensureAudio() {
+            if (!audioCtx) { audioCtx = new(window.AudioContext || window.webkitAudioContext)(); }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playSound(name, delay) {
+            if (muted || !audioCtx) return;
+            delay = delay || 0;
+            const t0 = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+            let freq = 440,
+                dur = 0.2,
+                vol = 0.12,
+                type = 'sine';
+
+            switch (name) {
+                case 'chime':
+                    freq = 880;
+                    dur = 0.35;
+                    vol = 0.13;
+                    type = 'sine';
+                    break;
+                case 'chime_high':
+                    freq = 1320;
+                    dur = 0.3;
+                    vol = 0.11;
+                    type = 'sine';
+                    break;
+                case 'chime_slow':
+                    freq = 660;
+                    dur = 0.7;
+                    vol = 0.10;
+                    type = 'sine';
+                    break;
+                case 'glide':
+                    freq = 400;
+                    dur = 0.4;
+                    vol = 0.12;
+                    type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, t0);
+                    osc.frequency.exponentialRampToValueAtTime(700, t0 + dur);
+                    break;
+                case 'glide_low':
+                    freq = 250;
+                    dur = 0.5;
+                    vol = 0.10;
+                    type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, t0);
+                    osc.frequency.exponentialRampToValueAtTime(500, t0 + dur);
+                    break;
+                case 'twinkle':
+                    freq = 1200;
+                    dur = 0.15;
+                    vol = 0.09;
+                    type = 'sine';
+                    break;
+                case 'twinkle_low':
+                    freq = 900;
+                    dur = 0.2;
+                    vol = 0.08;
+                    type = 'sine';
+                    break;
+                case 'swell':
+                    freq = 440;
+                    dur = 0.6;
+                    vol = 0.10;
+                    type = 'sine';
+                    gain.gain.setValueAtTime(0.001, t0);
+                    gain.gain.linearRampToValueAtTime(vol, t0 + 0.4);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+                    break;
+                case 'swell_low':
+                    freq = 330;
+                    dur = 0.7;
+                    vol = 0.09;
+                    type = 'sine';
+                    gain.gain.setValueAtTime(0.001, t0);
+                    gain.gain.linearRampToValueAtTime(vol, t0 + 0.45);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+                    break;
+                case 'buzz':
+                    freq = 200;
+                    dur = 0.25;
+                    vol = 0.10;
+                    type = 'sawtooth';
+                    break;
+                case 'buzz_low':
+                    freq = 150;
+                    dur = 0.3;
+                    vol = 0.09;
+                    type = 'sawtooth';
+                    break;
+                case 'buzz_high':
+                    freq = 350;
+                    dur = 0.2;
+                    vol = 0.11;
+                    type = 'sawtooth';
+                    break;
+                case 'thump':
+                    freq = 80;
+                    dur = 0.2;
+                    vol = 0.15;
+                    type = 'square';
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 200;
+                    break;
+                case 'thump_high':
+                    freq = 120;
+                    dur = 0.15;
+                    vol = 0.14;
+                    type = 'square';
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 300;
+                    break;
+                case 'pop':
+                    freq = 600;
+                    dur = 0.06;
+                    vol = 0.12;
+                    type = 'square';
+                    break;
+                case 'pop_high':
+                    freq = 900;
+                    dur = 0.05;
+                    vol = 0.10;
+                    type = 'square';
+                    break;
+                case 'whoosh':
+                    freq = 400;
+                    dur = 0.3;
+                    vol = 0.08;
+                    type = 'sawtooth';
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 600;
+                    osc.frequency.setValueAtTime(250, t0);
+                    osc.frequency.exponentialRampToValueAtTime(800, t0 + dur);
+                    break;
+                case 'whoosh_high':
+                    freq = 600;
+                    dur = 0.25;
+                    vol = 0.07;
+                    type = 'sawtooth';
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 900;
+                    osc.frequency.setValueAtTime(400, t0);
+                    osc.frequency.exponentialRampToValueAtTime(1100, t0 + dur);
+                    break;
+                case 'strike':
+                    freq = 1000;
+                    dur = 0.08;
+                    vol = 0.14;
+                    type = 'square';
+                    break;
+                case 'strike_high':
+                    freq = 1400;
+                    dur = 0.06;
+                    vol = 0.12;
+                    type = 'square';
+                    break;
+                case 'ambient':
+                    freq = 220;
+                    dur = 0.8;
+                    vol = 0.06;
+                    type = 'sine';
+                    gain.gain.setValueAtTime(0.001, t0);
+                    gain.gain.linearRampToValueAtTime(vol * 0.6, t0 + 0.3);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+                    osc.frequency.setValueAtTime(200, t0);
+                    osc.frequency.exponentialRampToValueAtTime(280, t0 + dur);
+                    break;
+                case 'ambient_high':
+                    freq = 330;
+                    dur = 0.7;
+                    vol = 0.05;
+                    type = 'sine';
+                    gain.gain.setValueAtTime(0.001, t0);
+                    gain.gain.linearRampToValueAtTime(vol * 0.5, t0 + 0.3);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+                    osc.frequency.setValueAtTime(300, t0);
+                    osc.frequency.exponentialRampToValueAtTime(400, t0 + dur);
+                    break;
+                case 'fanfare':
+                    [660, 880, 1100].forEach((f, i) => {
+                        const o2 = audioCtx.createOscillator();
+                        const g2 = audioCtx.createGain();
+                        const t2 = t0 + i * 0.12;
+                        o2.type = 'triangle';
+                        o2.frequency.setValueAtTime(f, t2);
+                        g2.gain.setValueAtTime(0.001, t2);
+                        g2.gain.linearRampToValueAtTime(0.10, t2 + 0.03);
+                        g2.gain.exponentialRampToValueAtTime(0.001, t2 + 0.25);
+                        o2.connect(g2).connect(audioCtx.destination);
+                        o2.start(t2);
+                        o2.stop(t2 + 0.27);
+                    });
+                    return;
+                default:
+                    freq = 500;
+                    dur = 0.15;
+                    vol = 0.10;
+                    type = 'sine';
+            }
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.linearRampToValueAtTime(vol, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+
+            if (filter.type !== 'lowpass' && filter.type !== 'bandpass') {
+                filter.type = 'lowpass';
+                filter.frequency.value = 2000;
+            }
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.02);
+        }
+
+        function playSlideSound(themeName) {
+            const th = THEMES[themeName] || THEMES.nebula;
+            playSound(th.sound, 0.05);
+        }
+
+        function toggleMute() {
+            muted = !muted;
+            document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+        }
+
+        /* ============================================================
+           FLOATING STICKER ENGINE
+           ============================================================ */
+        const floatLayer = document.getElementById('floatLayer');
+        const teacherNames = ['Teacher Gary', 'Teacher Jay', 'Teacher May', 'Teacher Marcus', 'Teacher David', 'Teacher Leni', 'Teacher Arslan', 'Teacher Leslie', 'Teacher Louella', 'Teacher Lee'];
+        const stickerColors = ['#FF6B5B', '#FFD166', '#4CEBDE', '#9B8CFF', '#FF6EC7', '#6EE7A8', '#FF9A5A', '#7CF7FF', '#FF8FCB', '#C08CFF'];
+
+        let stickers = [];
+        let isAnimating = false;
+        const CONSTANT_SPEED = 0.08;
+
+        function registerSticker(el) {
+            const x = parseFloat(el.style.left) || 0;
+            const y = parseFloat(el.style.top) || 0;
+            const safeX = Math.min(85, Math.max(15, x));
+            const safeY = Math.min(85, Math.max(15, y));
+            el.style.left = safeX + 'vw';
+            el.style.top = safeY + 'vh';
+            stickers.push({
+                el: el,
+                x: safeX,
+                y: safeY,
+                targetX: safeX,
+                targetY: safeY,
+                speed: CONSTANT_SPEED,
+                rotation: Math.random() * 360,
+                rotSpeed: (Math.random() - 0.5) * 0.6
+            });
+        }
+
+        function pickNewTarget(sticker) {
+            const corner = Math.floor(Math.random() * 4);
+            let targetX, targetY;
+            const margin = 20;
+            switch (corner) {
+                case 0:
+                    targetX = Math.random() * margin;
+                    targetY = Math.random() * margin;
+                    break;
+                case 1:
+                    targetX = 100 - Math.random() * margin;
+                    targetY = Math.random() * margin;
+                    break;
+                case 2:
+                    targetX = Math.random() * margin;
+                    targetY = 100 - Math.random() * margin;
+                    break;
+                case 3:
+                    targetX = 100 - Math.random() * margin;
+                    targetY = 100 - Math.random() * margin;
+                    break;
+            }
+            sticker.targetX = targetX;
+            sticker.targetY = targetY;
+        }
+
+        function animateStickers() {
+            if (!isAnimating) return;
+            stickers.forEach(sticker => {
+                const dx = sticker.targetX - sticker.x;
+                const dy = sticker.targetY - sticker.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 0.3) {
+                    pickNewTarget(sticker);
+                    return;
+                }
+                const move = Math.min(sticker.speed, distance);
+                sticker.x += (dx / distance) * move;
+                sticker.y += (dy / distance) * move;
+                sticker.rotation += sticker.rotSpeed * 0.2;
+                sticker.el.style.transform = `rotate(${sticker.rotation}deg)`;
+                sticker.el.style.left = sticker.x + 'vw';
+                sticker.el.style.top = sticker.y + 'vh';
+            });
+            requestAnimationFrame(animateStickers);
+        }
+
+        function startStickerAnimation() {
+            if (isAnimating) return;
+            isAnimating = true;
+            animateStickers();
+        }
+
+        function addTextStickers() {
+            const hr = document.createElement('div');
+            hr.className = 'text-sticker highlight';
+            hr.textContent = 'HOMEROOM';
+            hr.style.left = (5 + Math.random() * 70) + 'vw';
+            hr.style.top = (5 + Math.random() * 70) + 'vh';
+            floatLayer.appendChild(hr);
+            registerSticker(hr);
+
+            const allNames = [...teacherNames, ...teacherNames];
+            allNames.forEach(name => {
+                const el = document.createElement('div');
+                el.className = 'text-sticker';
+                el.textContent = name;
+                el.style.left = (2 + Math.random() * 88) + 'vw';
+                el.style.top = (2 + Math.random() * 88) + 'vh';
+                el.style.fontSize = (14 + Math.random() * 14) + 'px';
+                el.style.color = stickerColors[Math.floor(Math.random() * stickerColors.length)];
+                el.style.transform = `rotate(${Math.random() * 80 - 40}deg)`;
+                el.style.opacity = 0.15 + Math.random() * 0.15;
+                floatLayer.appendChild(el);
+                registerSticker(el);
+            });
+        }
+
+        function paintFloats(slide) {
+            floatLayer.innerHTML = '';
+            stickers = [];
+
+            const list = (slide.dataset.emojis || '').split(',').map(s => s.trim()).filter(Boolean);
+            list.forEach(em => {
+                const s = document.createElement('span');
+                s.className = 'floaty';
+                s.textContent = em;
+                s.style.left = (6 + Math.random() * 84) + 'vw';
+                s.style.top = (10 + Math.random() * 68) + 'vh';
+                s.style.fontSize = (22 + Math.random() * 22) + 'px';
+                s.style.opacity = (0.18 + Math.random() * 0.20).toFixed(2);
+                floatLayer.appendChild(s);
+                registerSticker(s);
+            });
+
+            addTextStickers();
+
+            if (!isAnimating) {
+                startStickerAnimation();
+            }
+        }
+
+        /* ---------- Feedback Popup ---------- */
+        function showFeedback(isCorrect) {
+            const popup = document.getElementById('feedbackPopup');
+            const emoji = document.getElementById('feedbackEmoji');
+            const label = document.getElementById('feedbackLabel');
+
+            if (isCorrect) {
+                const emojis = ['🎉', '✅', '🌟', '👏', '🎊', '💪'];
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                label.textContent = 'Correct! Well done!';
+                popup.className = 'feedback-popup correct';
+                if (!muted && audioCtx) playSound('chime', 0);
+            } else {
+                const emojis = ['😢', '💔', '🤔', '😅', '🙈', '💭'];
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                label.textContent = 'Not quite. Keep learning!';
+                popup.className = 'feedback-popup wrong';
+                if (!muted && audioCtx) playSound('buzz', 0);
+            }
+
+            popup.classList.add('show');
+            clearTimeout(popup._timeout);
+            popup._timeout = setTimeout(() => {
+                popup.classList.remove('show');
+            }, 1800);
+        }
+
+        /* ---------- Quiz Engine ---------- */
+        const QUIZ_DATA = [{
+            q: "Why will companies need YOU more in 2040?",
+            options: ["Robots will disappear completely", "Thailand's birth rate is dropping, so there will be fewer workers",
+                "School will get much easier", "Everyone will retire at 20"
+            ],
+            correct: 1,
+            explain: "Fewer babies today = fewer new workers later. Companies will compete for the workers who are available."
+        }, {
+            q: "Which jobs do robots usually take over first?",
+            options: ["Creative and leadership jobs", "Repetitive tasks like factory work and basic data entry",
+                "Caretaking jobs", "Teaching empathy"
+            ],
+            correct: 1,
+            explain: "Robots are great at repetitive, predictable tasks — not at feelings, creativity, or teamwork."
+        }, {
+            q: "Which two fields are expected to grow the most in 2040?",
+            options: ["Farming & mining", "Technology & Healthcare/Caretaking",
+                "Printing & mail delivery", "None — all jobs will shrink"
+            ],
+            correct: 1,
+            explain: "Tech keeps businesses running, and an aging population needs more care and support."
+        }, {
+            q: "Why is English useful for your future job?",
+            options: ["It's only useful for passing school tests",
+                "It's the shared language for international teamwork",
+                "It's required to unlock a smartphone", "It stopped being useful in 2020"
+            ],
+            correct: 1,
+            explain: "With international teammates and clients, English is usually the language everyone shares."
+        }, {
+            q: "Based on the 1% rule, what should you do today?",
+            options: ["Wait until you're 25 to start improving", "Try to change everything at once",
+                "Improve one small thing, like reviewing your notes", "Nothing — it doesn't matter"
+            ],
+            correct: 2,
+            explain: "Small, consistent improvements compound into big differences over years."
+        }, {
+            q: "If Thailand's birth rate continues to drop, what is the BIGGEST challenge for businesses in 2040?",
+            options: ["Finding enough skilled workers to hire", "Building more factories",
+                "Teaching robots to speak Thai", "Increasing the price of rice"
+            ],
+            correct: 0,
+            explain: "With fewer young people entering the workforce, companies will struggle to find enough talented workers. This is why they will compete for YOU — but only if you have the right skills!"
+        }];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            if (quizIndex >= QUIZ_DATA.length) {
+                // Show results
+                const total = QUIZ_DATA.length;
+                const pct = Math.round((quizScore / total) * 100);
+                let msg = '';
+                if (pct === 100) msg = '🏆 Perfect score! You are future-ready!';
+                else if (pct >= 80) msg = '🌟 Great job! You really understood the lesson.';
+                else if (pct >= 60) msg = '💪 Good effort! Review the slides to catch what you missed.';
+                else msg = '📚 Time for a replay! Your future self wants you to do better.';
+
+                container.innerHTML = `
+                    <div class="quiz-result-box">
+                        <div class="score-num">${quizScore} / ${total}</div>
+                        <div class="score-label">Your Score</div>
+                        <div class="msg" style="margin-top:12px;">${msg}</div>
+                        <button class="reveal-btn" onclick="resetQuiz()" style="margin-top:16px;">🔄 Retry Quiz</button>
+                    </div>
+                `;
+                if (!muted && audioCtx) playSound('fanfare', 0);
+                return;
+            }
+
+            const q = QUIZ_DATA[quizIndex];
+            container.innerHTML = `
+                <div class="quiz-progress">Question ${quizIndex+1} / ${QUIZ_DATA.length}</div>
+                <p class="lead" style="color:#FFF8ED; font-size:19px; font-weight:600; margin-top:8px;">${q.q}</p>
+                <div class="choice-list" id="qOpts"></div>
+                <div id="qExplain" style="margin-top:12px;"></div>
+            `;
+
+            const opts = document.getElementById('qOpts');
+            q.options.forEach((opt, i) => {
+                const item = document.createElement('div');
+                item.className = 'choice-item quiz-opt';
+                item.innerHTML = `<span class="k">${String.fromCharCode(65+i)}</span> ${opt}`;
+                item.onclick = () => answerQuiz(i, item);
+                opts.appendChild(item);
+            });
+        }
+
+        function answerQuiz(selected, el) {
+            const q = QUIZ_DATA[quizIndex];
+            const allOpts = document.querySelectorAll('.quiz-opt');
+            allOpts.forEach(o => o.classList.add('disabled'));
+
+            const correctIdx = q.correct;
+            const isCorrect = (selected === correctIdx);
+
+            if (isCorrect) {
+                el.classList.add('correct');
+                quizScore++;
+                showFeedback(true);
+            } else {
+                el.classList.add('wrong');
+                allOpts[correctIdx].classList.add('correct');
+                showFeedback(false);
+            }
+
+            // Show explanation
+            const explainDiv = document.getElementById('qExplain');
+            explainDiv.innerHTML = `
+                <div class="transmission" style="border-color:${isCorrect ? '#6EE7A8' : '#FF6B6B'}; margin-top:8px;">
+                    <span class="tag">${isCorrect ? '✅ Correct' : '❌ Oops'}</span>
+                    <p style="font-size:15px; font-weight:400;">${q.explain}</p>
+                </div>
+            `;
+
+            // Show next button
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'reveal-btn';
+            nextBtn.textContent = quizIndex < QUIZ_DATA.length - 1 ? 'Next Question →' : 'See My Score 🏆';
+            nextBtn.onclick = () => {
+                quizIndex++;
+                renderQuiz();
+                if (!muted && audioCtx) playSound('click', 0);
+            };
+            explainDiv.appendChild(nextBtn);
+        }
+
+        function resetQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+        /* ---------- Deck Engine ---------- */
+        const slides = document.querySelectorAll('.slide');
+        const total = slides.length;
+        let current = 0;
+
+        const dotsWrap = document.getElementById('dots');
+        slides.forEach((_, i) => {
+            const d = document.createElement('div');
+            d.className = 'dotnav';
+            d.onclick = () => goTo(i);
+            dotsWrap.appendChild(d);
+        });
+        const dotEls = document.querySelectorAll('.dotnav');
+
+        function flyOut(icon, dir) {
+            const el = document.createElement('div');
+            el.className = 'flying-sticker';
+            el.textContent = icon;
+            document.body.appendChild(el);
+            el.animate([
+                { transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1 },
+                { transform: `translate(-50%,-50%) translate(${dir * 10}vw, ${-dir * 6}vh) scale(0.55) rotate(${dir * 30}deg)`,
+                    opacity: 0 }
+            ], { duration: 260, easing: 'cubic-bezier(.4,0,1,1)' });
+            setTimeout(() => el.remove(), 280);
+        }
+
+        function flyIn(icon, dir) {
+            const el = document.createElement('div');
+            el.className = 'flying-sticker';
+            el.textContent = icon;
+            el.style.opacity = '0';
+            el.style.transform = `translate(-50%,-50%) translate(${-dir * 14}vw, ${dir * 8}vh) scale(0.5) rotate(${-dir * 30}deg)`;
+            document.body.appendChild(el);
+            requestAnimationFrame(() => {
+                el.animate([
+                    { transform: `translate(-50%,-50%) translate(${-dir * 14}vw, ${dir * 8}vh) scale(0.5) rotate(${-dir * 30}deg)`,
+                        opacity: 0 },
+                    { transform: 'translate(-50%,-50%) translate(0,0) scale(1.2) rotate(0deg)', opacity: 1,
+                        offset: 0.7 },
+                    { transform: 'translate(-50%,-50%) translate(0,0) scale(1) rotate(0deg)', opacity: 0.9 }
+                ], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            });
+            setTimeout(() => el.remove(), 420);
+        }
+
+        function applyTheme(name) {
+            const th = THEMES[name] || THEMES.nebula;
+            document.body.style.backgroundColor = th.bg;
+            document.getElementById('glow').style.background = th.glow;
+            document.getElementById('timeline').style.background =
+                `linear-gradient(to bottom, ${th.bg}ee, ${th.bg}00)`;
+            document.getElementById('nav').style.background =
+                `linear-gradient(to top, ${th.bg}ee, ${th.bg}00)`;
+        }
+
+        function render(skipEffects) {
+            slides.forEach((s, i) => s.classList.toggle('active', i === current));
+            dotEls.forEach((d, i) => d.classList.toggle('on', i === current));
+            document.getElementById('prevBtn').disabled = current === 0;
+            document.getElementById('nextBtn').disabled = current === total - 1;
+            const pct = current / (total - 1) * 100;
+            document.getElementById('fill').style.width = pct + '%';
+            document.getElementById('tldot').style.left = pct + '%';
+
+            const activeSlide = slides[current];
+            const themeName = activeSlide.dataset.theme || 'nebula';
+            applyTheme(themeName);
+            paintFloats(activeSlide);
+
+            if (!skipEffects) {
+                ensureAudio();
+                playSlideSound(themeName);
+            }
+
+            activeSlide.querySelectorAll('.skill-card').forEach((c, i) => setTimeout(() => c.classList.add('show'), i *
+            90));
+
+            // Initialize quiz if this is the quiz slide
+            if (activeSlide.dataset.quiz === 'true' && !activeSlide.dataset.quizStarted) {
+                activeSlide.dataset.quizStarted = 'true';
+                quizIndex = 0;
+                quizScore = 0;
+                renderQuiz();
+            }
+        }
+
+        function goTo(i) {
+            if (i < 0 || i >= total || i === current) return;
+            const dir = i > current ? 1 : -1;
+            const icon = slides[current].dataset.icon || '✨';
+            flyOut(icon, dir);
+            current = i;
+            setTimeout(() => {
+                render();
+                const newIcon = slides[current].dataset.icon || '✨';
+                flyIn(newIcon, dir);
+            }, 160);
+        }
+
+        function next() { goTo(current + 1); }
+
+        function prev() { goTo(current - 1); }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ') next();
+            if (e.key === 'ArrowLeft') prev();
+        });
+        let touchX = null;
+        document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
+        document.addEventListener('touchend', e => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (dx > 60) prev();
+            else if (dx < -60) next();
+            touchX = null;
+        });
+
+        function vote(btn) {
+            btn.parentElement.querySelectorAll('.vote-btn').forEach(b => b.classList.remove('chosen'));
+            btn.classList.add('chosen');
+            if (!muted && audioCtx) playSound('pop');
+        }
+
+        function showTarget(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('shown');
+            if (!muted && audioCtx) playSound('click');
+        }
+
+        function flashScore(card, msg) {
+            card.querySelector('.say').innerHTML = msg;
+            card.style.borderColor = '#4CEBDE';
+            if (!muted && audioCtx) playSound('pop_high');
+        }
+
+        function beginShow() {
+            ensureAudio();
+            playSound('chime');
+            document.getElementById('startOverlay').classList.add('hide');
+            document.getElementById('deck').classList.add('started');
+            render(true);
+        }
+
+        /* ---------- starfield ---------- */
+        const starWrap = document.getElementById('stars');
+        for (let i = 0; i < 70; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = Math.random() * 2 + 1;
+            s.style.width = size + 'px';
+            s.style.height = size + 'px';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.animationDelay = (Math.random() * 4) + 's';
+            s.style.animationDuration = (3 + Math.random() * 3) + 's';
+            starWrap.appendChild(s);
+        }
+        document.addEventListener('mousemove', e => {
+            const x = (e.clientX / window.innerWidth - .5) * 10;
+            const y = (e.clientY / window.innerHeight - .5) * 10;
+            starWrap.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        document.querySelectorAll('.nav-btn, .dotnav').forEach(el => {
+            el.addEventListener('click', () => {
+                if (!muted && audioCtx) playSound('pop', 0);
+            });
+        });
+
+        window.addEventListener('load', () => {
+            startStickerAnimation();
+        });
+    </script>
+</body>
+</html>
